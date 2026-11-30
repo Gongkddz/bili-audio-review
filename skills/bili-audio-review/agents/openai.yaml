@@ -1,0 +1,4 @@
+interface:
+  display_name: "B 站速览"
+  short_description: "提取哔哩哔哩独立音轨，在本地转成文字，点评核心观点并继续追问"
+  default_prompt: "用 $bili-audio-review 帮我看这个 B 站视频，提炼核心观点并点评论据。"

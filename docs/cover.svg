@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="216" viewBox="0 0 920 216" role="img" aria-label="波形聚焦">
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#091722"/>
+      <stop offset="1" stop-color="#152f3f"/>
+    </linearGradient>
+    <linearGradient id="wave">
+      <stop stop-color="#315068"/>
+      <stop offset=".64" stop-color="#59d6df"/>
+      <stop offset="1" stop-color="#adecf1"/>
+    </linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M 34 0 H 0 V 34" fill="none" stroke="#afdcff" stroke-opacity=".1"/>
+    </pattern>
+  </defs>
+  <rect width="920" height="216" rx="20" fill="url(#background)"/>
+  <rect x="24" y="24" width="872" height="168" rx="12" fill="url(#grid)"/>
+  <path d="M56 108H866" stroke="#bad5e6" stroke-opacity=".24"/>
+  <path d="M61 108h25l7-8 7 16 8-8h30l8-15 8 30 10-15h30l11-21 12 42 11-21h42l11-34 12 64 13-30h37l13-15 11 30 11-15h30l17-46 19 92 19-46h34l17-24 16 48 15-24h30l16-35 17 70 18-35h34l18-47 19 94 18-47h26l9-12 10 24 10-12h64" fill="none" stroke="url(#wave)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M685 70V53h24m56 0h24v17m0 76v17h-24m-56 0h-24v-17" fill="none" stroke="#80e5ea" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="737" cy="61" r="4" fill="#f7dc9a"/>
+</svg>

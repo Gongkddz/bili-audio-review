@@ -1,0 +1,10 @@
+/runtime/
+/.cache/
+/output/
+/dist/
+**/install-root.txt
+__pycache__/
+.venv/
+*.data
+*.config
+*.log

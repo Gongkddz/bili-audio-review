@@ -1,0 +1,73 @@
+[
+  {
+    "name": "cpython-3.12.16+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+    "sha256": "96694b50dcfde13d56e40346ddaa552a9cd650290e9b933cecf83c1d82226960",
+    "target": ".",
+    "entries": [],
+    "strip": 0,
+    "archive": true
+  },
+  {
+    "name": "BBDown_1.6.3_20240814_win-x64.zip",
+    "url": "https://github.com/nilaoda/BBDown/releases/download/1.6.3/BBDown_1.6.3_20240814_win-x64.zip",
+    "sha256": "40f1e2af0d4e74df765c6f93d2e931f9bea201d5168d0bc62dc35a54b7e0ec02",
+    "target": "tools/bbdown",
+    "entries": [],
+    "strip": 0,
+    "archive": true
+  },
+  {
+    "name": "ffmpeg-9.1-essentials_build.zip",
+    "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip",
+    "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+    "target": "tools/ffmpeg",
+    "entries": [
+      "ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+      "ffmpeg-9.1-essentials_build/bin/ffprobe.exe",
+      "ffmpeg-9.1-essentials_build/LICENSE"
+    ],
+    "strip": 1,
+    "archive": true
+  },
+  {
+    "name": "sherpa_onnx-2.0.3-cp312-cp312-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/fa/ce/98bf6f1defe9aab41776f8d1c76ccae650d1e0ab89264933c49e7a54976c/sherpa_onnx-2.0.3-cp312-cp312-win_amd64.whl",
+    "sha256": "3bb7862b9e02c78deda2d201d56e1dacc203a1519d4b800782a471e1f0a9a18e",
+    "target": "python/Lib/site-packages",
+    "entries": [],
+    "strip": 0,
+    "archive": true
+  },
+  {
+    "name": "sherpa_onnx_core-2.0.3-py3-none-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/86/60/267823e104a5856b38601784ae6ca388cd00f219b49c8e78de380ceb63b0/sherpa_onnx_core-2.0.3-py3-none-win_amd64.whl",
+    "sha256": "798ba3803b6461bac9eca5a7f3927f04e7a54173155e3f0479e6abd89bb4bc59",
+    "target": "python/Lib/site-packages",
+    "entries": [],
+    "strip": 0,
+    "archive": true
+  },
+  {
+    "name": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2",
+    "sha256": "7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e",
+    "target": "models",
+    "entries": [
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/model.int8.onnx",
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/tokens.txt",
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/LICENSE"
+    ],
+    "strip": 0,
+    "archive": true
+  },
+  {
+    "name": "silero_vad.onnx",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+    "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+    "target": "models/silero_vad.onnx",
+    "entries": [],
+    "strip": 0,
+    "archive": false
+  }
+]
