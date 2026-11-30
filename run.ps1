@@ -1,21 +1,35 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $interactive = $args.Count -eq 0
 try {
     if ($interactive) {
-        Write-Host 'Bili Audio Review'
-        $link = (Read-Host 'Paste a Bilibili URL or BV/av ID').Trim()
+        Write-Host 'B 站速览'
+        $link = (Read-Host '粘贴 B 站链接或 BV/av 号').Trim()
         if (!$link) { return }
         $args = @('--url', $link)
     }
     & (Join-Path $PSScriptRoot 'setup.ps1')
     $python = Join-Path $PSScriptRoot 'runtime/python/python.exe'
-    & $python -I -B -X utf8 (Join-Path $PSScriptRoot 'review_audio.py') @args
-    $status = $LASTEXITCODE
-    if ($interactive -and $status -eq 0) {
-        Write-Host "Transcript: find transcript.txt under $PSScriptRoot\output"
-        Write-Host 'Ask your AI assistant to summarize and critique that transcript.'
+    $runner = Join-Path $PSScriptRoot 'review_audio.py'
+    if (!$interactive) {
+        & $python -I -B -X utf8 $runner @args
+        exit $LASTEXITCODE
+    }
+    $encoding = [Console]::OutputEncoding
+    try {
+        [Console]::OutputEncoding = [Text.Encoding]::UTF8
+        $reply = & $python -I -B -X utf8 $runner @args
+        $status = $LASTEXITCODE
+    } finally {
+        [Console]::OutputEncoding = $encoding
+    }
+    if ($status -eq 0) {
+        $job = $reply | ConvertFrom-Json
+        $transcript = Join-Path (Split-Path -Parent $job.manifest) $job.transcript
+        Write-Host "`n转写完成。"
+        Write-Host $transcript
+        Write-Host '把这份 TXT 发给你的 AI 助手，就能继续总结和追问。'
     }
     exit $status
 } finally {
-    if ($interactive) { Read-Host 'Press Enter to close' | Out-Null }
+    if ($interactive) { Read-Host '按回车关闭' | Out-Null }
 }
