@@ -1,73 +1,353 @@
-[
-  {
-    "name": "cpython-3.12.16+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
-    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
-    "sha256": "96694b50dcfde13d56e40346ddaa552a9cd650290e9b933cecf83c1d82226960",
-    "target": ".",
-    "entries": [],
-    "strip": 0,
-    "archive": true
-  },
-  {
-    "name": "BBDown_1.6.3_20240814_win-x64.zip",
-    "url": "https://github.com/nilaoda/BBDown/releases/download/1.6.3/BBDown_1.6.3_20240814_win-x64.zip",
-    "sha256": "40f1e2af0d4e74df765c6f93d2e931f9bea201d5168d0bc62dc35a54b7e0ec02",
-    "target": "tools/bbdown",
-    "entries": [],
-    "strip": 0,
-    "archive": true
-  },
-  {
-    "name": "ffmpeg-9.1-essentials_build.zip",
-    "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip",
-    "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
-    "target": "tools/ffmpeg",
-    "entries": [
-      "ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
-      "ffmpeg-9.1-essentials_build/bin/ffprobe.exe",
-      "ffmpeg-9.1-essentials_build/LICENSE"
-    ],
-    "strip": 1,
-    "archive": true
-  },
-  {
-    "name": "sherpa_onnx-2.0.3-cp312-cp312-win_amd64.whl",
-    "url": "https://files.pythonhosted.org/packages/fa/ce/98bf6f1defe9aab41776f8d1c76ccae650d1e0ab89264933c49e7a54976c/sherpa_onnx-2.0.3-cp312-cp312-win_amd64.whl",
-    "sha256": "3bb7862b9e02c78deda2d201d56e1dacc203a1519d4b800782a471e1f0a9a18e",
-    "target": "python/Lib/site-packages",
-    "entries": [],
-    "strip": 0,
-    "archive": true
-  },
-  {
-    "name": "sherpa_onnx_core-2.0.3-py3-none-win_amd64.whl",
-    "url": "https://files.pythonhosted.org/packages/86/60/267823e104a5856b38601784ae6ca388cd00f219b49c8e78de380ceb63b0/sherpa_onnx_core-2.0.3-py3-none-win_amd64.whl",
-    "sha256": "798ba3803b6461bac9eca5a7f3927f04e7a54173155e3f0479e6abd89bb4bc59",
-    "target": "python/Lib/site-packages",
-    "entries": [],
-    "strip": 0,
-    "archive": true
-  },
-  {
-    "name": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2",
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2",
-    "sha256": "7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e",
-    "target": "models",
-    "entries": [
-      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/model.int8.onnx",
-      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/tokens.txt",
-      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/LICENSE"
-    ],
-    "strip": 0,
-    "archive": true
-  },
-  {
-    "name": "silero_vad.onnx",
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
-    "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
-    "target": "models/silero_vad.onnx",
-    "entries": [],
-    "strip": 0,
-    "archive": false
+{
+  "schema": 2,
+  "models": [
+    {
+      "name": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2",
+      "sha256": "7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e",
+      "target": "models",
+      "entries": [
+        "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/model.int8.onnx",
+        "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/tokens.txt",
+        "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/LICENSE"
+      ],
+      "strip": 0,
+      "archive": true
+    },
+    {
+      "name": "silero_vad.onnx",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+      "target": "models/silero_vad.onnx",
+      "entries": [],
+      "strip": 0,
+      "archive": false
+    }
+  ],
+  "platforms": {
+    "windows-x64": {
+      "assets": [
+        {
+          "name": "cpython-3.12.16+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+          "sha256": "96694b50dcfde13d56e40346ddaa552a9cd650290e9b933cecf83c1d82226960",
+          "target": ".",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx-2.0.4-cp312-cp312-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/a0/496e2d83b04c884fe992bcccce93fc586b11769de85df724111fac96cfec/sherpa_onnx-2.0.4-cp312-cp312-win_amd64.whl",
+          "sha256": "ede4c032ce527c953138c226e91228ed987c790987b7ac8c11b37da37ef66779",
+          "target": "python/Lib/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx_core-2.0.4-py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/17/1c/c257f40d17c228c627961f7d65fbb2aa4397c7393cb6779b99eeb32f9947/sherpa_onnx_core-2.0.4-py3-none-win_amd64.whl",
+          "sha256": "c4ae7a06bedc35b52f1278c2dbddd5d33758ae0573a11357bcf87577c8502574",
+          "target": "python/Lib/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "BBDown_1.6.3_20240814_win-x64.zip",
+          "url": "https://github.com/nilaoda/BBDown/releases/download/1.6.3/BBDown_1.6.3_20240814_win-x64.zip",
+          "sha256": "40f1e2af0d4e74df765c6f93d2e931f9bea201d5168d0bc62dc35a54b7e0ec02",
+          "target": "tools/bbdown",
+          "strip": 0,
+          "entries": [
+            "BBDown.exe"
+          ],
+          "archive": true
+        },
+        {
+          "name": "imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/d9/07/73b19acba7237928a8199c5526d9370b842bf51db457c4cbe835d7d2b9cd/imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl",
+          "sha256": "c5d528e1daa9c17c71d7a600c31e1a0983ca739a20dd014159b2b7431b0b1ea7",
+          "target": "tools/ffmpeg/bin",
+          "strip": 2,
+          "entries": [
+            "imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
+          ],
+          "archive": true,
+          "rename": "ffmpeg.exe"
+        }
+      ]
+    },
+    "windows-arm64": {
+      "assets": [
+        {
+          "name": "cpython-3.12.16+20261124-aarch64-pc-windows-msvc-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-aarch64-pc-windows-msvc-install_only_stripped.tar.gz",
+          "sha256": "005f88ec67b0821df5e90406b561c7698a9fba8387c1e5298a862b6639ad65b9",
+          "target": ".",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx-2.0.4-cp312-cp312-win_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/c7/d6/6580e44191ddd6198f6f29878aa97bc9b89abcb0c00b96a29a2d1883ebe2/sherpa_onnx-2.0.4-cp312-cp312-win_arm64.whl",
+          "sha256": "1c2f2aaeff6be4c3b52d070a7a15bab5f7bf54ba66c5a0bce82cca4273d42bf4",
+          "target": "python/Lib/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx_core-2.0.4-py3-none-win_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/3c/de/545af9003993f8e0ba6b282c35dfe3c239e9527a8641ee48c0a28ac8da17/sherpa_onnx_core-2.0.4-py3-none-win_arm64.whl",
+          "sha256": "426811f4dccde002b962a422e4baa77e17f4089f3eac018621fc0d8701244d43",
+          "target": "python/Lib/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "BBDown_1.6.3_20240814_win-arm64.zip",
+          "url": "https://github.com/nilaoda/BBDown/releases/download/1.6.3/BBDown_1.6.3_20240814_win-arm64.zip",
+          "sha256": "da8fc9cbf1031f4c4ca97af82d98bbfd1bbc55bd8ea49602da8d3d1613c190ff",
+          "target": "tools/bbdown",
+          "strip": 0,
+          "entries": [
+            "BBDown.exe"
+          ],
+          "archive": true
+        },
+        {
+          "name": "imageio_ffmpeg-0.8.2-py3-none-win_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/7f/d3/577da0f5ad1f7baec1e7c2052bf6a837de4799b634754a36374348da0184/imageio_ffmpeg-0.8.2-py3-none-win_arm64.whl",
+          "sha256": "bfff5584740caa1e84375f53d3e7dc2dd12051d5c56e3bc3611c76c6e2300c76",
+          "target": "tools/ffmpeg/bin",
+          "strip": 2,
+          "entries": [
+            "imageio_ffmpeg/binaries/ffmpeg-win-aarch64-v9.0.1.exe"
+          ],
+          "archive": true,
+          "rename": "ffmpeg.exe"
+        }
+      ]
+    },
+    "linux-x64": {
+      "assets": [
+        {
+          "name": "cpython-3.12.16+20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "sha256": "7e1adaea26c959d13aa1120be1ae62a1ea1bb52adcb382679fffe9217e22adff",
+          "target": ".",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx-2.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/43/73/eb35466015d61ef29a1e6f5c10fdc7ebf151108101e58e9082a5243d8f2c/sherpa_onnx-2.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "7b36dccf08068325026bd5424213c531620a2439b0e3486d8846e21a024d7210",
+          "target": "python/lib/python3.12/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx_core-2.0.4-py3-none-manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/eb/49/72fc824414b42d3f0729f9b6ed7f43c1c506b085b0f927f6217ebcbe6c02/sherpa_onnx_core-2.0.4-py3-none-manylinux2014_x86_64.whl",
+          "sha256": "085a997fd0d12f1b0dcc98c72dfeed8127be31d88399fb28122c524cb4585698",
+          "target": "python/lib/python3.12/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "BBDown_1.6.3_20240814_linux-x64.zip",
+          "url": "https://github.com/nilaoda/BBDown/releases/download/1.6.3/BBDown_1.6.3_20240814_linux-x64.zip",
+          "sha256": "ec233b7d8d40b1cc4447dac05be343f53a757dc605743a8808abaa8e97e5d10e",
+          "target": "tools/bbdown",
+          "strip": 0,
+          "entries": [
+            "BBDown"
+          ],
+          "archive": true
+        },
+        {
+          "name": "imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/5d/14/3b70aad546d18016d41ab45f41046ea0ab857a9b353fdf12f3f07a7a6f15/imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl",
+          "sha256": "4749aa8d7c46c0c194373e97d0dba0b8cee66cd1c4fcea84a91ac37d46f79dc1",
+          "target": "tools/ffmpeg/bin",
+          "strip": 2,
+          "entries": [
+            "imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2"
+          ],
+          "archive": true,
+          "rename": "ffmpeg"
+        }
+      ]
+    },
+    "linux-arm64": {
+      "assets": [
+        {
+          "name": "cpython-3.12.16+20261124-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "sha256": "518e24b37e356775d82d5609cd9d48e27e211381a39ae416381ba696bf76c25c",
+          "target": ".",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx-2.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "url": "https://files.pythonhosted.org/packages/82/a6/d17b2b4eb2ba6dfdd9c085147488366b7f32f746bbec06136d5d4dc84c6d/sherpa_onnx-2.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "sha256": "8ec2a24f41c9a7d2f0d46ceb063d2d79e001bd395b1268f748b47f3bafa1589a",
+          "target": "python/lib/python3.12/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx_core-2.0.4-py3-none-manylinux2014_aarch64.whl",
+          "url": "https://files.pythonhosted.org/packages/5a/70/2f2e7e829a55e445dd63ab1833e4fdb7853f22eb35d165dff7175356ffec/sherpa_onnx_core-2.0.4-py3-none-manylinux2014_aarch64.whl",
+          "sha256": "a3660eb06de68740740877fc9362ef871f2ea37f9bc4b9daf1b6309f5ede54a0",
+          "target": "python/lib/python3.12/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "BBDown_1.6.3_20240814_linux-arm64.zip",
+          "url": "https://github.com/nilaoda/BBDown/releases/download/1.6.3/BBDown_1.6.3_20240814_linux-arm64.zip",
+          "sha256": "f58e0a18df1a589375428a0af27ea61f5ce96ffaf67d115f335d5f9bee9a34dc",
+          "target": "tools/bbdown",
+          "strip": 0,
+          "entries": [
+            "BBDown"
+          ],
+          "archive": true
+        },
+        {
+          "name": "imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_aarch64.whl",
+          "url": "https://files.pythonhosted.org/packages/1f/bb/215ed2738b3bc7ecfd2021d6017fcecfdd596615ff2ee4316e04ddd34868/imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_aarch64.whl",
+          "sha256": "adc2265a001ea60b92b11898c01e47a4d1f3ff8443d7d5992c8e907dbfe8da92",
+          "target": "tools/ffmpeg/bin",
+          "strip": 2,
+          "entries": [
+            "imageio_ffmpeg/binaries/ffmpeg-linux-aarch64-v9.0.2"
+          ],
+          "archive": true,
+          "rename": "ffmpeg"
+        }
+      ]
+    },
+    "macos-x64": {
+      "assets": [
+        {
+          "name": "cpython-3.12.16+20261124-x86_64-apple-darwin-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-x86_64-apple-darwin-install_only_stripped.tar.gz",
+          "sha256": "6d7ef4efa1adf65f312e6e865040ce03ef8a4bd7e1b45415193295c9ffc0dbdd",
+          "target": ".",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx-2.0.4-cp312-cp312-macosx_10_15_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/ea/bc/db78d24df15d6115af2411db17e2d01bd6fb792203c23388c723e91c7887/sherpa_onnx-2.0.4-cp312-cp312-macosx_10_15_x86_64.whl",
+          "sha256": "dbb49c69ee015104d1369d0a420e0b67d3b62b8ce450ac796f48af7f3662216f",
+          "target": "python/lib/python3.12/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx_core-2.0.4-py3-none-macosx_10_15_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/45/a3/2f56430a1ee89285ff7777d340a1ea243cec3344e72d2c57b8987477fdb2/sherpa_onnx_core-2.0.4-py3-none-macosx_10_15_x86_64.whl",
+          "sha256": "aa987e6d3bc75b09608cb15b77d6310f5ca68e20c0ed0fd47cf973b1b3f852ca",
+          "target": "python/lib/python3.12/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "BBDown_1.6.3_20240814_osx-x64.zip",
+          "url": "https://github.com/nilaoda/BBDown/releases/download/1.6.3/BBDown_1.6.3_20240814_osx-x64.zip",
+          "sha256": "262c15ca7890898560d00e5ffd5ada1864fbd9d0d58ac4ee492c9f3e73f3ae5f",
+          "target": "tools/bbdown",
+          "strip": 0,
+          "entries": [
+            "BBDown"
+          ],
+          "archive": true
+        },
+        {
+          "name": "imageio_ffmpeg-0.8.2-py3-none-macosx_10_13_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/9a/ba/3fec33193ac1ac28eb1a096d753955fa1db6cb09affc9eb935f3f6abbb2f/imageio_ffmpeg-0.8.2-py3-none-macosx_10_13_x86_64.whl",
+          "sha256": "f9cbd6416cf0238f0e94167d91b3326b22d4588eeae1fd788c2e7cac9fc0c7c5",
+          "target": "tools/ffmpeg/bin",
+          "strip": 2,
+          "entries": [
+            "imageio_ffmpeg/binaries/ffmpeg-macos-x86_64-v9.0.2"
+          ],
+          "archive": true,
+          "rename": "ffmpeg"
+        }
+      ]
+    },
+    "macos-arm64": {
+      "assets": [
+        {
+          "name": "cpython-3.12.16+20261124-aarch64-apple-darwin-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-aarch64-apple-darwin-install_only_stripped.tar.gz",
+          "sha256": "9d6d9d0d85feda3f9cb4eb3e048f0fed21ed280feda087927eaa4fbc7124826f",
+          "target": ".",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx-2.0.4-cp312-cp312-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/8b/15/cc0ea242b00b5f7bb1106e513a561f7ebf4c5c7970b8fe6ff7cd6aa9aa62/sherpa_onnx-2.0.4-cp312-cp312-macosx_11_0_arm64.whl",
+          "sha256": "78749e5e696ab34ba624890faa74c675f5d665aab4c74cc9f0edd0d17d8185f4",
+          "target": "python/lib/python3.12/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "sherpa_onnx_core-2.0.4-py3-none-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/23/9b/28d6b76762ced68a3f90328b14117edece2e833f276526b4ef24a1d1197e/sherpa_onnx_core-2.0.4-py3-none-macosx_11_0_arm64.whl",
+          "sha256": "e5ee190b0ec1ffb00b8bacb1b4b3aed1ad6ae4d4d16b9a4f245244cfe9c18e4a",
+          "target": "python/lib/python3.12/site-packages",
+          "strip": 0,
+          "entries": [],
+          "archive": true
+        },
+        {
+          "name": "BBDown_1.6.3_20240814_osx-arm64.zip",
+          "url": "https://github.com/nilaoda/BBDown/releases/download/1.6.3/BBDown_1.6.3_20240814_osx-arm64.zip",
+          "sha256": "4df84014d818bd6dff2b365b847645340e8955c4450fe965688f41af89a38baa",
+          "target": "tools/bbdown",
+          "strip": 0,
+          "entries": [
+            "BBDown"
+          ],
+          "archive": true
+        },
+        {
+          "name": "imageio_ffmpeg-0.8.2-py3-none-macosx_12_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/dc/4d/6dd3d55215c69761ffcdd5042ac761cc8b70f2777f363e0e7850336523d0/imageio_ffmpeg-0.8.2-py3-none-macosx_12_0_arm64.whl",
+          "sha256": "113f7c0b6ea4bbc67005ddb0d8b63ed27a35b01c13c79ea9c459442f627aa4f3",
+          "target": "tools/ffmpeg/bin",
+          "strip": 2,
+          "entries": [
+            "imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0"
+          ],
+          "archive": true,
+          "rename": "ffmpeg"
+        }
+      ]
+    }
   }
-]
+}

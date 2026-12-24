@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 $interactive = $args.Count -eq 0
 try {
     if ($interactive) {

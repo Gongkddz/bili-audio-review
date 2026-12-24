@@ -1,4 +1,8 @@
-"""Download a Bilibili audio track and transcribe speech locally on Windows."""
+"""Download a Bilibili audio track and transcribe speech locally.
+
+Works on Windows, Linux and macOS; the pinned dependencies live in runtime/
+(installed by setup.py).
+"""
 
 import argparse
 from array import array
@@ -6,21 +10,76 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent
-RUNTIME = ROOT / "runtime"
-MODELS = RUNTIME / "models"
-SENSEVOICE = MODELS / "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17"
-VAD = MODELS / "silero_vad.onnx"
-BB_DOWN = RUNTIME / "tools" / "bbdown" / "BBDown.exe"
-FFMPEG = RUNTIME / "tools" / "ffmpeg" / "bin"
+RUNTIME = Path(os.environ.get("BILI_AUDIO_RUNTIME", ROOT / "runtime"))
 RATE = 16000
 VIDEO_ID = re.compile(r"(?:BV[0-9A-Za-z]{10}|av[0-9]+)")
 AUDIO_NAME = re.compile(r"P([0-9]+)_([0-9]+)\.(?:m4a|aac|flac|mp4)", re.IGNORECASE)
+
+SENSEVOICE_DIRS = [
+    RUNTIME / "models" / "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17",
+    RUNTIME / "models" / "sensevoice-onnx",
+]
+VAD_FILES = [
+    RUNTIME / "models" / "silero_vad.onnx",
+    RUNTIME / "models" / "silero" / "silero_vad.onnx",
+]
+
+
+def first_existing(*candidates):
+    for candidate in candidates:
+        if candidate is not None and Path(candidate).exists():
+            return Path(candidate)
+    return None
+
+
+def find_tool(name):
+    exe = name + (".exe" if os.name == "nt" else "")
+    local = first_existing(
+        RUNTIME / "tools" / name / "bin" / exe,
+        RUNTIME / "tools" / name / exe,
+        RUNTIME / "tools" / name.lower() / exe,
+    )
+    if local:
+        return local
+    which = shutil.which(name)
+    if which:
+        return Path(which)
+    raise FileNotFoundError(
+        f"缺少 {name}。先运行 setup（run.sh / run.ps1 会自动处理）。"
+    )
+
+
+def find_sensevoice():
+    env = os.environ.get("BILI_AUDIO_MODELS")
+    candidates = ([Path(env)] if env else []) + SENSEVOICE_DIRS
+    for directory in candidates:
+        if (directory / "model.int8.onnx").is_file() and (directory / "tokens.txt").is_file():
+            return directory
+    raise FileNotFoundError("找不到 SenseVoice 模型（model.int8.onnx + tokens.txt）。先运行 setup。")
+
+
+def find_vad():
+    vad = first_existing(*VAD_FILES)
+    if vad is None:
+        raise FileNotFoundError("找不到 Silero VAD 模型（silero_vad.onnx）。先运行 setup。")
+    return vad
+
+
+def default_output():
+    configured = os.environ.get("BILI_AUDIO_OUTPUT")
+    if configured:
+        return Path(configured)
+    sdcard = Path("/sdcard/Download/DSH-Go")
+    if sdcard.is_dir():
+        return sdcard / "视频速览"
+    return ROOT / "output"
 
 
 def video_source(value):
@@ -42,12 +101,23 @@ def video_source(value):
     raise ValueError("请传入 B 站视频链接、b23.tv 分享链接或 BV/av 号。")
 
 
-def download_audio(source, page, folder, ffmpeg, ffprobe):
+def is_audio_only(audio, ffmpeg):
+    # ffmpeg -i writes the stream table to stderr even when no output is given.
+    result = subprocess.run(
+        [str(ffmpeg), "-nostdin", "-hide_banner", "-i", str(audio)],
+        stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace",
+    )
+    streams = [line for line in result.stderr.splitlines() if "Stream #" in line]
+    return bool(streams) and all("Audio:" in line for line in streams)
+
+
+def download_audio(source, page, folder, bbdown, ffmpeg):
     log_file = folder / "bbdown.log"
     pattern = "P<pageNumberWithZero>_<cid>"
-    command = [str(BB_DOWN), source, "--audio-only", "--skip-cover", "--skip-subtitle",
+    command = [str(bbdown), source, "--audio-only", "--skip-cover", "--skip-subtitle",
                "--force-http", "false", "--select-page", str(page), "--work-dir", str(folder),
-               "--ffmpeg-path", ffmpeg, "--file-pattern", pattern, "--multi-file-pattern", pattern]
+               "--ffmpeg-path", str(ffmpeg.parent), "--file-pattern", pattern,
+               "--multi-file-pattern", pattern]
     # BBDown 1.6.3 can fetch full FLV clips even with --audio-only when no DASH track exists.
     info = subprocess.run(command + ["--only-show-info"], cwd=folder, stdin=subprocess.DEVNULL,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -67,12 +137,7 @@ def download_audio(source, page, folder, ffmpeg, ffprobe):
     if result.returncode or len(matches) != 1:
         raise RuntimeError(f"BBDown 未产出指定的 P{page} 音频。诊断日志位于 {log_file}")
     audio = matches[0]
-    streams = subprocess.run(
-        [ffprobe, "-v", "error", "-show_entries", "stream=codec_type",
-         "-of", "csv=p=0", str(audio)],
-        capture_output=True, text=True, check=True,
-    ).stdout.split()
-    if not streams or set(streams) != {"audio"}:
+    if not is_audio_only(audio, ffmpeg):
         raise RuntimeError(f"BBDown 的输出未通过纯音轨检查。诊断日志位于 {log_file}")
     title_match = re.search(r"视频标题[:：]\s*(.+)", log_file.read_text(encoding="utf-8", errors="replace"))
     return audio, title_match[1].strip() if title_match else None
@@ -88,13 +153,15 @@ def timecode(seconds):
 def transcribe(audio, folder, ffmpeg, language, threads):
     import sherpa_onnx
 
+    sensevoice = find_sensevoice()
+    vad_path = find_vad()
     recognizer = sherpa_onnx.OfflineRecognizer.from_sense_voice(
-        model=str(SENSEVOICE / "model.int8.onnx"), tokens=str(SENSEVOICE / "tokens.txt"),
+        model=str(sensevoice / "model.int8.onnx"), tokens=str(sensevoice / "tokens.txt"),
         language=language, use_itn=True, num_threads=threads,
     )
     config = sherpa_onnx.VadModelConfig()
     config.sample_rate = RATE
-    config.silero_vad.model = str(VAD)
+    config.silero_vad.model = str(vad_path)
     config.silero_vad.min_silence_duration = 0.24
     config.silero_vad.max_speech_duration = 20
     vad = sherpa_onnx.VoiceActivityDetector(config, buffer_size_in_seconds=60)
@@ -121,7 +188,7 @@ def transcribe(audio, folder, ffmpeg, language, threads):
     ffmpeg_log = folder / "ffmpeg.log"
     count = 0
     with partial.open("w", encoding="utf-8") as output, ffmpeg_log.open("wb") as log:
-        command = [ffmpeg, "-nostdin", "-v", "error", "-i", str(audio), "-map", "0:a:0",
+        command = [str(ffmpeg), "-nostdin", "-v", "error", "-i", str(audio), "-map", "0:a:0",
                    "-ac", "1", "-ar", str(RATE), "-f", "f32le", "pipe:1"]
         with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=log) as decoder:
             try:
@@ -166,20 +233,15 @@ def main():
     parser.add_argument("--page", type=positive_int, help="覆盖链接中的分 P，普通链接默认 P1")
     parser.add_argument("--language", choices=["auto", "zh", "yue", "en", "ja", "ko"], default="auto")
     parser.add_argument("--threads", type=positive_int, default=min(4, os.cpu_count() or 1))
-    parser.add_argument("--output", type=Path, default=ROOT / "output")
+    parser.add_argument("--output", type=Path, default=default_output())
     args = parser.parse_args()
     if args.page and not args.url:
         parser.error("--page 须与 --url 一起使用。")
 
-    ffmpeg = FFMPEG / "ffmpeg.exe"
-    ffprobe = FFMPEG / "ffprobe.exe"
-    for path in (ffmpeg, ffprobe, SENSEVOICE / "model.int8.onnx", SENSEVOICE / "tokens.txt", VAD):
-        if not path.is_file():
-            raise FileNotFoundError(f"缺少部署文件 {path}，请运行 setup.ps1。")
+    ffmpeg = find_tool("ffmpeg")
 
     if args.url:
-        if not BB_DOWN.is_file():
-            raise FileNotFoundError(BB_DOWN)
+        bbdown = find_tool("BBDown")
         source, linked_page, label = video_source(args.url)
         page = args.page or linked_page or 1
     else:
@@ -193,13 +255,13 @@ def main():
     print(f"任务目录 {folder}", file=sys.stderr, flush=True)
     title = None
     if args.url:
-        audio, title = download_audio(source, page, folder, ffmpeg, ffprobe)
+        audio, title = download_audio(source, page, folder, bbdown, ffmpeg)
         print(f"已下载 P{page} 纯音频，开始本地转写", file=sys.stderr, flush=True)
     count = transcribe(audio, folder, ffmpeg, args.language, args.threads)
     metadata = {
         "source": source, "title": title, "page": page, "audio": str(audio),
         "transcript": "transcript.txt", "segments": count, "language": args.language,
-        "engine": "sherpa-onnx / SenseVoiceSmall INT8 + Silero VAD",
+        "engine": "sherpa-onnx 2.0.4 / SenseVoiceSmall INT8 + Silero VAD",
     }
     manifest = folder / "source.json"
     temporary = folder / "source.json.tmp"
